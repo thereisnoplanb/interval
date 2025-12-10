@@ -1,4 +1,4 @@
-package ranges
+package interval
 
 import (
 	"reflect"
@@ -8,27 +8,27 @@ import (
 func TestRange_String(t *testing.T) {
 	tests := []struct {
 		name string
-		r    Range[int]
+		r    Interval[int]
 		want string
 	}{
 		{
 			name: "Open",
-			r:    MustNewRangeOpen(1, 4),
+			r:    MustOpen(1, 4),
 			want: "(1, 4)",
 		},
 		{
 			name: "Closed",
-			r:    MustNewRangeClosed(1, 4),
+			r:    MustClosed(1, 4),
 			want: "[1, 4]",
 		},
 		{
 			name: "Open",
-			r:    MustNewRangeLeftOpen(1, 4),
+			r:    MustLeftOpen(1, 4),
 			want: "(1, 4]",
 		},
 		{
 			name: "Open",
-			r:    MustNewRangeRightOpen(1, 4),
+			r:    MustRightOpen(1, 4),
 			want: "[1, 4)",
 		},
 	}
@@ -44,27 +44,27 @@ func TestRange_String(t *testing.T) {
 func TestRange_StringFloat64(t *testing.T) {
 	tests := []struct {
 		name string
-		r    Range[float64]
+		r    Interval[float64]
 		want string
 	}{
 		{
 			name: "Open",
-			r:    MustNewRangeOpen(1.1, 4.1),
+			r:    MustOpen(1.1, 4.1),
 			want: "(1.1, 4.1)",
 		},
 		{
 			name: "Closed",
-			r:    MustNewRangeClosed(1.1, 4.1),
+			r:    MustClosed(1.1, 4.1),
 			want: "[1.1, 4.1]",
 		},
 		{
 			name: "Open",
-			r:    MustNewRangeLeftOpen(1.1, 4.1),
+			r:    MustLeftOpen(1.1, 4.1),
 			want: "(1.1, 4.1]",
 		},
 		{
 			name: "Open",
-			r:    MustNewRangeRightOpen(1.1, 4.1),
+			r:    MustRightOpen(1.1, 4.1),
 			want: "[1.1, 4.1)",
 		},
 	}
