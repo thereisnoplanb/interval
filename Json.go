@@ -21,7 +21,7 @@ func (this intervalOrdered[T]) MarshalJSON() ([]byte, error) {
 		if this.from == nil {
 			builder.WriteString("-inf")
 		} else {
-			raw, err := json.Marshal(this.from.Value)
+			raw, err := json.Marshal(this.from.value)
 			if err != nil {
 				return nil, err
 			}
@@ -33,7 +33,7 @@ func (this intervalOrdered[T]) MarshalJSON() ([]byte, error) {
 		if this.to == nil {
 			builder.WriteString("+inf")
 		} else {
-			raw, err := json.Marshal(this.to.Value)
+			raw, err := json.Marshal(this.to.value)
 			if err != nil {
 				return nil, err
 			}
@@ -139,7 +139,7 @@ func (this intervalComparable[T]) MarshalJSON() ([]byte, error) {
 		if this.from == nil {
 			builder.WriteString("-inf")
 		} else {
-			raw, err := json.Marshal(this.from.Value)
+			raw, err := json.Marshal(this.from.value)
 			if err != nil {
 				return nil, err
 			}
@@ -151,7 +151,7 @@ func (this intervalComparable[T]) MarshalJSON() ([]byte, error) {
 		if this.to == nil {
 			builder.WriteString("+inf")
 		} else {
-			raw, err := json.Marshal(this.to.Value)
+			raw, err := json.Marshal(this.to.value)
 			if err != nil {
 				return nil, err
 			}
