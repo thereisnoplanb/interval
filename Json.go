@@ -77,14 +77,10 @@ func (this *intervalOrdered[T]) UnmarshalJSON(data []byte) error {
 		return fmt.Errorf("invalid interval brackets: %q", interval)
 	}
 
-	intervalBody := interval[1 : len(interval)-1]
-	intervalParts := strings.Split(intervalBody, ",")
-	if len(intervalParts) != 2 {
-		return fmt.Errorf("invalid interval body: %q", interval)
+	fromStr, toStr, err := splitIntervalBody(interval[1 : len(interval)-1])
+	if err != nil {
+		return fmt.Errorf("invalid interval body %q: %w", interval, err)
 	}
-
-	fromStr := strings.TrimSpace(intervalParts[0])
-	toStr := strings.TrimSpace(intervalParts[1])
 
 	var from *endpoint[T]
 	if fromStr != "-inf" {
@@ -195,14 +191,10 @@ func (this *intervalComparable[T]) UnmarshalJSON(data []byte) error {
 		return fmt.Errorf("invalid interval brackets: %q", interval)
 	}
 
-	intervalBody := interval[1 : len(interval)-1]
-	intervalParts := strings.Split(intervalBody, ",")
-	if len(intervalParts) != 2 {
-		return fmt.Errorf("invalid interval body: %q", interval)
+	fromStr, toStr, err := splitIntervalBody(interval[1 : len(interval)-1])
+	if err != nil {
+		return fmt.Errorf("invalid interval body %q: %w", interval, err)
 	}
-
-	fromStr := strings.TrimSpace(intervalParts[0])
-	toStr := strings.TrimSpace(intervalParts[1])
 
 	var from *endpoint[T]
 	if fromStr != "-inf" {
@@ -241,4 +233,31 @@ func (this *intervalComparable[T]) UnmarshalJSON(data []byte) error {
 	this.isNotEmpty = true
 
 	return nil
+}
+
+func splitIntervalBody(body string) (string, string, error) {
+	body = strings.TrimSpace(body)
+	var from string
+	if strings.HasPrefix(body, "-inf") {
+		from = "-inf"
+		body = body[len("-inf"):]
+	} else {
+		decoder := json.NewDecoder(strings.NewReader(body))
+		var value json.RawMessage
+		if err := decoder.Decode(&value); err != nil {
+			return "", "", fmt.Errorf("invalid from value: %w", err)
+		}
+		from = string(value)
+		body = body[decoder.InputOffset():]
+	}
+
+	body = strings.TrimSpace(body)
+	if !strings.HasPrefix(body, ",") {
+		return "", "", errors.New("missing interval separator")
+	}
+	to := strings.TrimSpace(body[1:])
+	if to != "+inf" && !json.Valid([]byte(to)) {
+		return "", "", errors.New("invalid to value")
+	}
+	return from, to, nil
 }
