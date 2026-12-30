@@ -5,6 +5,13 @@ import (
 	"testing"
 )
 
+func TestRange2_String(t *testing.T) {
+	x := Must(Closed(1), Closed(3))
+	y := Must(Open(1), Open(3))
+	z := x.Intersect(y)
+	println(z.String())
+}
+
 // func TestRange2_String(t *testing.T) {
 // 	tests := []struct {
 // 		name     string

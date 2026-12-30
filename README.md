@@ -48,7 +48,7 @@ An endpoint is either **open** (excludes the boundary value) or **closed** (incl
 
 ### Constructors for `cmp.Ordered` types
 
-These work with any type satisfying `cmp.Ordered` (`int`, `float64`, `string`, `time.Time`, …).
+These work with any type satisfying `cmp.Ordered` (`int`, `float64`, `string`, …).
 
 ```go
 import "github.com/thereisnoplanb/interval"
@@ -77,7 +77,7 @@ i := interval.Empty[int]()
 
 ### Constructors for custom comparable types
 
-These work with any type implementing the `comparable[T]` interface:
+These work with any type implementing the `comparable[T]` interface, including `time.Time`:
 
 ```go
 type comparable[T any] interface {

@@ -21,20 +21,10 @@ func (this intervalOrdered[T]) IsNotEmpty() bool {
 	return this.isNotEmpty
 }
 
-func maxEndpoint[T cmp.Ordered](endpoint *endpoint[T], endpoints ...*endpoint[T]) *endpoint[T] {
-	for _, e := range endpoints {
-		if e != nil && (e.value > endpoint.value || (e.value == endpoint.value && !e.isOpen && endpoint.isOpen)) {
-			endpoint = e
-		}
-	}
-	return endpoint
+func maxEndpoint[T cmp.Ordered](first, second *endpoint[T], side endpointSide) *endpoint[T] {
+	return selectEndpoint(first, second, side, true, func(first, second T) bool { return first < second }, func(first, second T) bool { return first == second })
 }
 
-func minEndpoint[T cmp.Ordered](endpoint *endpoint[T], endpoints ...*endpoint[T]) *endpoint[T] {
-	for _, e := range endpoints {
-		if e != nil && (e.value < endpoint.value || (e.value == endpoint.value && !e.isOpen && endpoint.isOpen)) {
-			endpoint = e
-		}
-	}
-	return endpoint
+func minEndpoint[T cmp.Ordered](first, second *endpoint[T], side endpointSide) *endpoint[T] {
+	return selectEndpoint(first, second, side, false, func(first, second T) bool { return first < second }, func(first, second T) bool { return first == second })
 }

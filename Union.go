@@ -26,8 +26,8 @@ func (this intervalOrdered[T]) Union(other Interval[T]) []Interval[T] {
 	if this.Overlaps(other) {
 		return []Interval[T]{
 			intervalOrdered[T]{
-				from:       minEndpoint(this.from, other.From()),
-				to:         maxEndpoint(this.to, other.To()),
+				from:       minEndpoint(this.from, other.From(), leftEndpoint),
+				to:         maxEndpoint(this.to, other.To(), rightEndpoint),
 				isNotEmpty: true,
 			},
 		}
@@ -61,8 +61,8 @@ func (this intervalComparable[T]) Union(other Interval[T]) []Interval[T] {
 	if this.Overlaps(other) {
 		return []Interval[T]{
 			intervalComparable[T]{
-				from:       minEndpointComparable(this.from, other.From()),
-				to:         maxEndpointComparable(this.to, other.To()),
+				from:       minEndpointComparable(this.from, other.From(), leftEndpoint),
+				to:         maxEndpointComparable(this.to, other.To(), rightEndpoint),
 				isNotEmpty: true,
 			},
 		}

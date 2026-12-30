@@ -23,20 +23,10 @@ func (this intervalComparable[T]) IsNotEmpty() bool {
 	return this.isNotEmpty
 }
 
-func maxEndpointComparable[T comparable[T]](endpoint *endpoint[T], endpoints ...*endpoint[T]) *endpoint[T] {
-	for _, e := range endpoints {
-		if e != nil && (e.value.Compare(endpoint.value) > 0 || (e.value.Compare(endpoint.value) == 0 && !e.isOpen && endpoint.isOpen)) {
-			endpoint = e
-		}
-	}
-	return endpoint
+func maxEndpointComparable[T comparable[T]](first, second *endpoint[T], side endpointSide) *endpoint[T] {
+	return selectEndpoint(first, second, side, true, func(first, second T) bool { return first.Compare(second) < 0 }, func(first, second T) bool { return first.Compare(second) == 0 })
 }
 
-func minEndpointComparable[T comparable[T]](endpoint *endpoint[T], endpoints ...*endpoint[T]) *endpoint[T] {
-	for _, e := range endpoints {
-		if e != nil && (e.value.Compare(endpoint.value) < 0 || (e.value.Compare(endpoint.value) == 0 && !e.isOpen && endpoint.isOpen)) {
-			endpoint = e
-		}
-	}
-	return endpoint
+func minEndpointComparable[T comparable[T]](first, second *endpoint[T], side endpointSide) *endpoint[T] {
+	return selectEndpoint(first, second, side, false, func(first, second T) bool { return first.Compare(second) < 0 }, func(first, second T) bool { return first.Compare(second) == 0 })
 }

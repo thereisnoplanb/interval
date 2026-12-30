@@ -18,8 +18,8 @@ package interval
 func (this intervalOrdered[T]) Merge(other Interval[T]) (Interval[T], bool) {
 	if this.Overlaps(other) {
 		return intervalOrdered[T]{
-			from:       minEndpoint(this.from, other.From()),
-			to:         maxEndpoint(this.to, other.To()),
+			from:       minEndpoint(this.from, other.From(), leftEndpoint),
+			to:         maxEndpoint(this.to, other.To(), rightEndpoint),
 			isNotEmpty: true,
 		}, true
 	}
@@ -44,8 +44,8 @@ func (this intervalOrdered[T]) Merge(other Interval[T]) (Interval[T], bool) {
 func (this intervalComparable[T]) Merge(other Interval[T]) (Interval[T], bool) {
 	if this.Overlaps(other) {
 		return intervalComparable[T]{
-			from:       minEndpointComparable(this.from, other.From()),
-			to:         maxEndpointComparable(this.to, other.To()),
+			from:       minEndpointComparable(this.from, other.From(), leftEndpoint),
+			to:         maxEndpointComparable(this.to, other.To(), rightEndpoint),
 			isNotEmpty: true,
 		}, true
 	}
