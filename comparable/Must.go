@@ -18,8 +18,8 @@ package interval
 //	interval Interval[T]
 //
 // The created interval.
-func MustComparable[T comparable[T]](from, to endpoint[T]) Interval[T] {
-	interval, err := NewComparable(from, to)
+func Must[T comparable[T]](from, to endpoint[T]) Interval[T] {
+	interval, err := New(from, to)
 	if err != nil {
 		panic(err)
 	}

@@ -1,11 +1,11 @@
 package interval
 
 import (
+	"cmp"
 	"testing"
-	"time"
 )
 
-func testIntersectEqualBoundaries[T any](t *testing.T, closed, leftOpen, rightOpen, bothOpen Interval[T]) {
+func testIntersectEqualBoundaries[T cmp.Ordered](t *testing.T, closed, leftOpen, rightOpen, bothOpen Interval[T]) {
 	t.Helper()
 	for _, test := range []struct {
 		name  string
@@ -43,19 +43,9 @@ func TestIntersectEqualBoundaries(t *testing.T) {
 			Must(Open(1), Open(3)),
 		)
 	})
-	t.Run("comparable", func(t *testing.T) {
-		start := time.Date(2020, 1, 1, 0, 0, 0, 0, time.UTC)
-		end := start.Add(24 * time.Hour)
-		testIntersectEqualBoundaries(t,
-			MustComparable(Closed(start), Closed(end)),
-			MustComparable(Open(start), Closed(end)),
-			MustComparable(Closed(start), Open(end)),
-			MustComparable(Open(start), Open(end)),
-		)
-	})
 }
 
-func testBoundaryOperations[T any](t *testing.T, bounded, leftOpen, rightOpen, unbounded, leftUnbounded, rightUnbounded Interval[T]) {
+func testBoundaryOperations[T cmp.Ordered](t *testing.T, bounded, leftOpen, rightOpen, unbounded, leftUnbounded, rightUnbounded Interval[T]) {
 	t.Helper()
 	for _, test := range []struct {
 		name         string
@@ -128,14 +118,6 @@ func TestBoundaryOperations(t *testing.T) {
 		testBoundaryOperations(t,
 			Must(Closed(1), Closed(3)), Must(Open(1), Closed(3)), Must(Closed(1), Open(3)),
 			Unbounded[int](), LeftUnbounded(Closed(3)), RightUnbounded(Closed(1)),
-		)
-	})
-	t.Run("comparable", func(t *testing.T) {
-		start := time.Date(2020, 1, 1, 0, 0, 0, 0, time.UTC)
-		end := start.Add(24 * time.Hour)
-		testBoundaryOperations(t,
-			MustComparable(Closed(start), Closed(end)), MustComparable(Open(start), Closed(end)), MustComparable(Closed(start), Open(end)),
-			UnboundedComparable[time.Time](), LeftUnboundedComparable(Closed(end)), RightUnboundedComparable(Closed(start)),
 		)
 	})
 }

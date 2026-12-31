@@ -33,7 +33,7 @@ func New[T cmp.Ordered](from, to endpoint[T]) (interval Interval[T], err error) 
 		return Empty[T](), errors.New("improper interval type for equal endpoints")
 	}
 
-	return intervalOrdered[T]{
+	return Interval[T]{
 		from:       &from,
 		to:         &to,
 		isNotEmpty: true,
@@ -54,7 +54,7 @@ func New[T cmp.Ordered](from, to endpoint[T]) (interval Interval[T], err error) 
 //
 // The created interval.
 func LeftUnbounded[T cmp.Ordered](to endpoint[T]) Interval[T] {
-	return intervalOrdered[T]{
+	return Interval[T]{
 		from:       nil,
 		to:         &to,
 		isNotEmpty: true,
@@ -75,7 +75,7 @@ func LeftUnbounded[T cmp.Ordered](to endpoint[T]) Interval[T] {
 //
 // The created interval.
 func RightUnbounded[T cmp.Ordered](from endpoint[T]) Interval[T] {
-	return intervalOrdered[T]{
+	return Interval[T]{
 		from:       &from,
 		to:         nil,
 		isNotEmpty: true,
@@ -89,8 +89,8 @@ func RightUnbounded[T cmp.Ordered](from endpoint[T]) Interval[T] {
 //	interval Interval[T]
 //
 // The created interval.
-func Unbounded[T cmp.Ordered]() intervalOrdered[T] {
-	return intervalOrdered[T]{
+func Unbounded[T cmp.Ordered]() Interval[T] {
+	return Interval[T]{
 		from:       nil,
 		to:         nil,
 		isNotEmpty: true,
@@ -111,7 +111,7 @@ func Unbounded[T cmp.Ordered]() intervalOrdered[T] {
 //
 // The created interval.
 func Singleton[T cmp.Ordered](value T) Interval[T] {
-	return intervalOrdered[T]{
+	return Interval[T]{
 		from: &endpoint[T]{
 			value:  value,
 			isOpen: false,
@@ -132,47 +132,9 @@ func Singleton[T cmp.Ordered](value T) Interval[T] {
 //
 // The created interval.
 func Empty[T cmp.Ordered]() Interval[T] {
-	return intervalOrdered[T]{
+	return Interval[T]{
 		from:       nil,
 		to:         nil,
 		isNotEmpty: false,
 	}
 }
-
-// import (
-// 	"cmp"
-// 	"errors"
-
-// 	"github.com/thereisnoplanb/interval/enums/IntervalType"
-// )
-
-// func new[T cmp.Ordered](from, to T, intervalType IntervalType.Enum) (IInterval[T], error) {
-// 	if from > to {
-// 		return Interval[T]{}, errors.New("from is greater than to")
-// 	} else if !intervalType.IsDefined() {
-// 		return Interval[T]{}, errors.New("invalid interval type")
-// 	} else if from == to && intervalType != IntervalType.Closed {
-// 		return Interval[T]{}, errors.New("improper interval type for equal bounds")
-// 	}
-// 	return Interval[T]{
-// 		from:         from,
-// 		to:           to,
-// 		intervalType: intervalType & IntervalType.Closed,
-// 	}, nil
-// }
-
-// func Open[T cmp.Ordered](from, to T) (IInterval[T], error) {
-// 	return new(from, to, IntervalType.Open)
-// }
-
-// func Closed[T cmp.Ordered](from, to T) (IInterval[T], error) {
-// 	return new(from, to, IntervalType.Closed)
-// }
-
-// func LeftClosed[T cmp.Ordered](from, to T) (IInterval[T], error) {
-// 	return new(from, to, IntervalType.LeftClosed)
-// }
-
-// func RightClosed[T cmp.Ordered](from, to T) (IInterval[T], error) {
-// 	return new(from, to, IntervalType.RightClosed)
-// }
